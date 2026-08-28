@@ -16,10 +16,12 @@ import { useAuth, SignOutButton } from "@clerk/nextjs";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import AuthSignInButton from "./AuthSignInButton";
+import { currentUser } from "@clerk/nextjs/server";
 
-function MobileNavbar() {
+async function MobileNavbar() {
     const [showMobileMenu, setShowMobileMenu] = useState(false);
     const { isLoaded, isSignedIn } = useAuth();
+    const user = await currentUser()
     const { theme, setTheme } = useTheme();
 
     return (
@@ -57,7 +59,7 @@ function MobileNavbar() {
                                     <BellIcon className="w-4 h-4" />
                                     Notifications
                                 </Link>
-                                <Link className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href="/profile">
+                                <Link className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href={`/profile/${user?.username ?? user?.username}`}>
                                     <UserIcon className="w-4 h-4" />
                                     Profile
                                 </Link>
