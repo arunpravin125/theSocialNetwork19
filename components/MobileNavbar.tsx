@@ -12,16 +12,15 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
-import { useAuth, SignOutButton } from "@clerk/nextjs";
+import { SignOutButton, useAuth, useUser } from "@clerk/nextjs";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import AuthSignInButton from "./AuthSignInButton";
-import { currentUser } from "@clerk/nextjs/server";
 
-async function MobileNavbar() {
+function MobileNavbar() {
     const [showMobileMenu, setShowMobileMenu] = useState(false);
     const { isLoaded, isSignedIn } = useAuth();
-    const user = await currentUser()
+    const { user } = useUser();
     const { theme, setTheme } = useTheme();
 
     return (
@@ -59,7 +58,7 @@ async function MobileNavbar() {
                                     <BellIcon className="w-4 h-4" />
                                     Notifications
                                 </Link>
-                                <Link className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href={`/profile/${user?.username ?? user?.username}`}>
+                                <Link className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href={`/profile/${user?.username ?? user?.emailAddresses[0].emailAddress.split("@")[0]}`}>
                                     <UserIcon className="w-4 h-4" />
                                     Profile
                                 </Link>
