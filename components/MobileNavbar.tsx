@@ -47,18 +47,18 @@ function MobileNavbar() {
                         <SheetTitle>Menu</SheetTitle>
                     </SheetHeader>
                     <nav className="flex flex-col space-y-4 mt-6">
-                        <Link className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href="/">
+                        <Link onClick={() => setShowMobileMenu(false)} className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href="/">
                             <HomeIcon className="w-4 h-4" />
                             Home
                         </Link>
 
                         {!isLoaded ? null : isSignedIn ? (
                             <>
-                                <Link className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href="/notifications">
+                                <Link onClick={() => setShowMobileMenu(false)} className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href="/notifications">
                                     <BellIcon className="w-4 h-4" />
                                     Notifications
                                 </Link>
-                                <Link className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href={`/profile/${user?.username ?? user?.emailAddresses[0].emailAddress.split("@")[0]}`}>
+                                <Link onClick={() => setShowMobileMenu(false)} className={buttonVariants({ variant: "ghost", className: "flex items-center gap-3 justify-start" })} href={`/profile/${user?.username ?? user?.emailAddresses[0].emailAddress.split("@")[0]}`}>
                                     <UserIcon className="w-4 h-4" />
                                     Profile
                                 </Link>
