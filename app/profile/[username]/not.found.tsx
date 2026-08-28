@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { HomeIcon, ArrowLeftIcon } from "lucide-react";
 
@@ -20,19 +20,15 @@ export default function NotFound() {
 
                         {/* ACTION BUTTONS */}
                         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                            <Button variant="default" >
-                                <Link href="/">
-                                    <HomeIcon className="mr-2 size-4" />
-                                    Back to Home
-                                </Link>
-                            </Button>
+                            <Link href="/" className={buttonVariants({ variant: "default" })}>
+                                <HomeIcon className="mr-2 size-4" />
+                                Back to Home
+                            </Link>
 
-                            <Button variant="outline" >
-                                <Link href="/">
-                                    <ArrowLeftIcon className="mr-2 size-4" />
-                                    Home
-                                </Link>
-                            </Button>
+                            <Link href="/" className={buttonVariants({ variant: "outline" })}>
+                                <ArrowLeftIcon className="mr-2 size-4" />
+                                Home
+                            </Link>
                         </div>
                     </div>
                 </CardContent>
